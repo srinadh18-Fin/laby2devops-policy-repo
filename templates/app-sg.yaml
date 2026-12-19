@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: Lab D2-05 Application Security Group Template
+Description: Lab D2-05 Application Security Group Template (Compliant)
 
 Parameters:
   VpcId:
@@ -9,8 +9,6 @@ Parameters:
 Resources:
   AppSecurityGroup:
     Type: AWS::EC2::SecurityGroup
-    Metadata:
-      ApiSecret: "hardcoded-prod-secret-2026"
     Properties:
       GroupDescription: Application tier security group
       VpcId: !Ref VpcId
@@ -20,6 +18,6 @@ Resources:
           ToPort: 443
           CidrIp: 10.0.0.0/16
         - IpProtocol: tcp
-          FromPort: 22
-          ToPort: 22
-          CidrIp: 0.0.0.0/0
+          FromPort: 8080
+          ToPort: 8080
+          CidrIp: 10.0.0.0/16
