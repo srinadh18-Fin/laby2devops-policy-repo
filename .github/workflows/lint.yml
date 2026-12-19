@@ -9,21 +9,21 @@ jobs:
     name: iac-lint
     runs-on: ubuntu-latest
     steps:
-- name: Checkout repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-- name: Set up Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-- name: Install cfn-lint
+      - name: Install cfn-lint
         run: pip install --quiet cfn-lint
 
-- name: Run cfn-lint on CloudFormation templates
+      - name: Run cfn-lint on CloudFormation templates
         run: cfn-lint templates/*.yaml
 
-- name: Run Template Policy Gate (No 0.0.0.0/0 Ingress or Hardcoded Secrets)
+      - name: Run Template Policy Gate (No 0.0.0.0/0 Ingress or Hardcoded Secrets)
         run: |
           python3 - << 'PY'
           import glob, re, sys
