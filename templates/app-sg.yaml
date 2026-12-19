@@ -1,0 +1,19 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Lab D2-05 Application Security Group Template
+
+Parameters:
+  VpcId:
+    Type: String
+    Default: vpc-0123456789abcdef0
+
+Resources:
+  AppSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Application tier security group
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+- IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 10.0.0.0/16
